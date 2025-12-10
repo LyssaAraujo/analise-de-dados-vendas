@@ -1,0 +1,32 @@
+import pandas as pd
+
+# Criar um pequeno conjunto de dados fictício
+dados = {
+    "Produto": ["Mouse", "Teclado", "Monitor", "Headset", "Mouse"],
+    "Quantidade": [10, 5, 3, 8, 7],
+    "Preco": [50, 120, 900, 150, 50]
+}
+
+df = pd.DataFrame(dados)
+
+print("===== BASE DE DADOS =====")
+print(df)
+print()
+
+# Receita total por linha
+df["Receita"] = df["Quantidade"] * df["Preco"]
+
+print("===== RECEITA POR ITEM =====")
+print(df[["Produto", "Quantidade", "Preco", "Receita"]])
+print()
+
+# Receita total do período
+receita_total = df["Receita"].sum()
+print(f"Receita total: R$ {receita_total}")
+
+# Produto mais vendido
+produto_mais_vendido = df.groupby("Produto")["Quantidade"].sum().idxmax()
+print(f"Produto mais vendido: {produto_mais_vendido}")
+
+# Fim
+print("\nAnálise concluída com sucesso!")
